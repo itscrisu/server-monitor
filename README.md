@@ -1,5 +1,7 @@
 # Learning observability and containerization (IaC) on WSL
 
+<img width="1749" height="1686" alt="image" src="https://github.com/user-attachments/assets/f606d214-428e-4024-90ae-1170f8f87050" />
+
 This project explores how to use Docker, Prometheus, and Grafana to monitor application workload and real-time system metrics on WSL.
 
 ## What I Built & How It Works
