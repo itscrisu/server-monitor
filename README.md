@@ -20,7 +20,7 @@ cp .env.example .env
 docker compose up -d --build
 ```
 
-- Dashboard (Grafana via nginx): http://localhost
+- Dashboard (Grafana via nginx): http://localhost:8080
 
 You can stop the containers while keeping the stored metrics:
 ```bash
