@@ -5,12 +5,13 @@
 This project explores how to use Docker, Prometheus, and Grafana to monitor application workload and real-time system metrics on WSL.
 
 ## What I Built & How It Works
-I used Docker Compose to orchestrate four containers: a custom Python worker, Node Exporter, Prometheus, and Grafana.
+I used Docker Compose to orchestrate five containers (`frontend` and internal `monitoring`):
 
-1. **Custom CPU Load Worker (`Python`):** I wrote a small script that alternates between 10 seconds of intense math operations (`math.sqrt`) and 5 seconds of idle sleep to simulate periodic workload bursts. Using `prometheus_client`, the script tracks operations per second and exposes them on port `8000`.
-2. **Host Metrics (`Node Exporter`):** Added to read underlying Linux kernel metrics (CPU and RAM usage) on port `9100`.
-3. **Scraping & Storage (`Prometheus`):** Configured to scrape both the Python worker and Node Exporter every 2 seconds, storing the time-series data in a persistent Docker volume (`prometheus_data`).
-4. **Visualization (`Grafana`):** Set up with automated provisioning (`grafana/provisioning`) so the Prometheus datasource and a pre-configured dashboard (Worker Throughput, CPU %, and RAM %) load out of the box without manual UI setup.
+1. **Reverse Proxy (`Nginx`):** Single public entry point on port `8080`, routing external requests to Grafana while keeping internal services isolated from the host.
+2. **Custom CPU Load Worker (`Python`):** Alternates between 10 seconds of intense math operations (`math.sqrt`) and 5 seconds of idle sleep, exposing throughput metrics on internal port `8000` via `prometheus_client`.
+3. **Host Metrics (`Node Exporter`):** Reads underlying Linux kernel metrics (CPU and RAM usage) on internal port `9100`.
+4. **Scraping & Storage (`Prometheus`):** Scrapes both the worker and Node Exporter every 2 seconds and persists time-series data in a named Docker volume (`prometheus_data`).
+5. **Visualization (`Grafana`):** Provisioned automatically via code (`grafana/provisioning`) with the Prometheus datasource and a pre-configured dashboard (Worker Throughput, CPU %, and RAM %).
 
 ## How to Run It
 Make sure Docker is running, then clone the repo, and set up your env variables:
