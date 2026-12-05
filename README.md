@@ -13,14 +13,14 @@ I used Docker Compose to orchestrate four containers: a custom Python worker, No
 4. **Visualization (`Grafana`):** Set up with automated provisioning (`grafana/provisioning`) so the Prometheus datasource and a pre-configured dashboard (Worker Throughput, CPU %, and RAM %) load out of the box without manual UI setup.
 
 ## How to Run It
-Make sure Docker is running, then clone the repo and start the stack:
+Make sure Docker is running, then clone the repo, and set up your env variables:
 
 ```bash
+cp .env.example .env
 docker compose up -d --build
 ```
 
-- Grafana on port 3000 (localhost)
-- Prometheus on port 9090 (localhost)
+- Dashboard (Grafana via nginx): http://localhost
 
 You can stop the containers while keeping the stored metrics:
 ```bash

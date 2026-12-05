@@ -1,33 +1,50 @@
 services:
   worker:
     build: .
-    ports:
-      - "8000:8000"
+    networks:
+      - monitoring
 
   node-exporter:
     image: prom/node-exporter:latest
-    ports:
-      - "9100:9100"
+    networks:
+      - monitoring
 
   prometheus:
     image: prom/prometheus:latest
     volumes:
       - ./prometheus.yml:/etc/prometheus/prometheus.yml
       - prometheus_data:/prometheus
-    ports:
-      - "9090:9090"
+    networks:
+      - monitoring
 
   grafana:
     image: grafana/grafana:latest
     volumes:
       - grafana_data:/var/lib/grafana
       - ./grafana/provisioning:/etc/grafana/provisioning
-    ports:
-      - "3000:3000"
     environment:
-      - GF_SECURITY_ADMIN_USER=admin
-      - GF_SECURITY_ADMIN_PASSWORD=admin
+      - GF_SECURITY_ADMIN_USER=${GF_ADMIN_USER}
+      - GF_SECURITY_ADMIN_PASSWORD=${GF_ADMIN_PASSWORD}
+    networks:
+      - monitoring
+      - frontend
+
+  nginx:
+    image: nginx:alpine
+    ports:
+      - "80:80"
+    volumes:
+      - ./nginx/nginx.conf:/etc/nginx/nginx.conf:ro
+    depends_on:
+      - grafana
+    networks:
+      - frontend
 
 volumes:
   prometheus_data:
   grafana_data:
+
+networks:
+  monitoring:
+    internal: true
+  frontend:
